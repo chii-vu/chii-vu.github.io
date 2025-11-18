@@ -58,6 +58,34 @@ const config = getSiteConfig();
     </Container>
   )}
   {
+    config.sections.workExperience && sortedJobs.length > 0 && (
+      <Container as="section" class="py-6">
+        <div class="flex flex-col gap-5">
+          <span class="text-headings">Experience</span>
+          <ul class="flex flex-col gap-8">
+            {sortedJobs.map((job) => (
+              <WorkExperience entry={job} />
+            ))}
+          </ul>
+        </div>
+      </Container>
+    )
+  }
+  {
+    config.sections.talks && sortedTalks.length > 0 && (
+      <Container as="section" class="py-6">
+        <div class="flex flex-col gap-5">
+          <span class="text-headings">Speaking</span>
+          <ul class="flex flex-col gap-8">
+            {sortedTalks.map((talk) => (
+              <Talk entry={talk} />
+            ))}
+          </ul>
+        </div>
+      </Container>
+    )
+  }
+    {
     config.sections.socialLinks && links.length > 0 && (
       <Container as="section" class="py-8">
         <div class="flex flex-col gap-5">
@@ -79,34 +107,6 @@ const config = getSiteConfig();
                   </a>
                 </div>
               </li>
-            ))}
-          </ul>
-        </div>
-      </Container>
-    )
-  }
-  {
-    config.sections.workExperience && sortedJobs.length > 0 && (
-      <Container as="section" class="py-6">
-        <div class="flex flex-col gap-5">
-          <span class="text-headings">Work Experience</span>
-          <ul class="flex flex-col gap-8">
-            {sortedJobs.map((job) => (
-              <WorkExperience entry={job} />
-            ))}
-          </ul>
-        </div>
-      </Container>
-    )
-  }
-  {
-    config.sections.talks && sortedTalks.length > 0 && (
-      <Container as="section" class="py-6">
-        <div class="flex flex-col gap-5">
-          <span class="text-headings">Speaking</span>
-          <ul class="flex flex-col gap-8">
-            {sortedTalks.map((talk) => (
-              <Talk entry={talk} />
             ))}
           </ul>
         </div>
