@@ -7,7 +7,10 @@ import { DEFAULT_CONFIGURATION } from '@/lib/constants';
 import PostPreview from '@/components/ui/PostPreview.astro';
 
 const entry = await getEntry('pages', 'writing');
-const posts = await getCollection('posts');
+// Load posts and sort by date (newest first)
+const posts = (await getCollection('posts'))
+  .slice()
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
 <BaseLayout seo={entry.data.seo}>
