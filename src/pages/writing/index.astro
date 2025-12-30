@@ -11,6 +11,9 @@ const entry = await getEntry('pages', 'writing');
 const posts = (await getCollection('posts'))
   .slice()
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const likes = (await getCollection('likes'))
+  .slice();
 ---
 
 <BaseLayout seo={entry.data.seo}>
@@ -25,4 +28,28 @@ const posts = (await getCollection('posts'))
       </ul>
     </div>
   </Container>
+  {likes.length > 0 && (
+    <Container as='section' class='py-6'>
+      <div class="flex flex-col gap-5">
+        <span class="text-headings">Likes</span>
+        <ul class="flex flex-col gap-3">
+          {likes.map((like) => (
+            <li class="py-0.5">
+              <div class="flex items-center gap-5">
+                <span class="min-w-28 text-muted-foreground">{like.data.label}</span>
+                <a
+                  class="text-headings font-medium"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  href={like.data.url}
+                >
+                  {like.data.name}
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Container>
+  )}
 </BaseLayout>

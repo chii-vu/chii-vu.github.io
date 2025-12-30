@@ -41,6 +41,15 @@ const linkCollection = defineCollection({
   }),
 });
 
+const likesCollection = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.yml', base: './src/content/likes' }),
+  schema: z.object({
+    label: z.string(),
+    name: z.string(),
+    url: z.string(),
+  }),
+});
+
 const jobCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/jobs' }),
   schema: ({ image }) =>
@@ -80,6 +89,7 @@ const postCollection = defineCollection({
 export const collections = {
   pages: pageCollection,
   links: linkCollection,
+  likes: likesCollection,
   jobs: jobCollection,
   talks: talkCollection,
   posts: postCollection,

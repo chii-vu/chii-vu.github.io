@@ -4,6 +4,7 @@ sections:
   workExperience: true
   talks: true
   writing: true
+  likes: true
   socialLinks: true
 
 # Individual elements

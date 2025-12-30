@@ -9,6 +9,7 @@ const SiteConfigSchema = z.object({
     workExperience: z.boolean(),
     talks: z.boolean(),
     writing: z.boolean(),
+    likes: z.boolean(),
     socialLinks: z.boolean(),
   }),
   elements: z.object({
@@ -27,6 +28,7 @@ const defaultConfig: SiteConfig = {
     workExperience: true,
     talks: true,
     writing: true,
+    likes: true,
     socialLinks: true,
   },
   elements: {
