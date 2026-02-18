@@ -1,0 +1,37 @@
+---
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: string;
+  alt?: string;
+  title?: string;
+  controls?: boolean;
+  autoplay?: boolean;
+  loop?: boolean;
+  muted?: boolean;
+}
+
+const {
+  src,
+  alt = 'Video content',
+  title,
+  controls = true,
+  autoplay = false,
+  loop = false,
+  muted = false,
+} = Astro.props;
+---
+
+<figure class="my-6">
+  <video
+    {controls}
+    {autoplay}
+    {loop}
+    {muted}
+    class="w-full rounded-lg border border-border"
+  >
+    <source {src} />
+    Your browser does not support the video tag.
+  </video>
+  {title && <figcaption class="mt-2 text-center text-sm text-muted-foreground">{title}</figcaption>}
+</figure>
