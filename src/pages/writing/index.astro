@@ -22,7 +22,7 @@ const likes = (await getCollection('likes'))
   </Container>
   <Container as='section' class='py-6'>
     <div class="flex flex-col gap-6">
-      <span class="text-headings">Latest posts</span>
+      <span class="text-headings">Posts</span>
       <ul class="flex flex-col gap-3">
         {posts.map((post) => <PostPreview entry={post} />)}
       </ul>
@@ -31,7 +31,7 @@ const likes = (await getCollection('likes'))
   {likes.length > 0 && (
     <Container as='section' class='py-6'>
       <div class="flex flex-col gap-5">
-        <span class="text-headings">Likes</span>
+        <span class="text-headings">Other Digital Footprints</span>
         <ul class="flex flex-col gap-3">
           {likes.map((like) => (
             <li class="py-0.5">
