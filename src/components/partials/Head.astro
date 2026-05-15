@@ -13,6 +13,7 @@ const { seo } = Astro.props;
 
 const image = await getImage({ src: seo?.image || defaultSeo.image, format: 'jpg'});
 const seoImage = generateAbsoluteUrl(image.src);
+const canonicalUrl = seo?.canonicalUrl || generateAbsoluteUrl(Astro.url.pathname);
 ---
 <head>
   <meta charset="utf-8" />
@@ -20,7 +21,7 @@ const seoImage = generateAbsoluteUrl(image.src);
   <link rel="icon" type="image/svg+xml" href="/favicon.png" />
   <Font cssVariable="--font-inter" preload />
   <Font cssVariable="--font-inter-variable" preload />
-  { seo?.canonicalUrl && <link rel="canonical" href={seo?.canonicalUrl} />}
+  <link rel="canonical" href={canonicalUrl} />
   <title>{seo?.title || defaultSeo.title}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="generator" content={Astro.generator} />
@@ -28,7 +29,6 @@ const seoImage = generateAbsoluteUrl(image.src);
   <slot name="keywords">
     <meta name="keywords" content={seo?.keywords || defaultSeo.keywords} />
   </slot>
-  <meta name="generator" content={Astro.generator} />
   <meta name="robots" content={seo?.robots || defaultSeo.robots} />
   <!-- OpenGraph Meta -->
   <meta property="og:type" content={seo?.type ?? 'website'} />

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chii-vu.github.io/sitemap-index.xml

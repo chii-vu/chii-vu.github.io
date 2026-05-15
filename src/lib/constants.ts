@@ -41,6 +41,6 @@ export const DEFAULT_CONFIGURATION: DefaultConfigurationType = {
     twitter: {
       creator: '@cvfolio',
     },
-    robots: 'noindex, nofollow',
+    robots: 'index, follow',
   },
 };
