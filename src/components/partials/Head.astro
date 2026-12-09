@@ -3,6 +3,7 @@ import { getImage, Font } from 'astro:assets';
 import type { Seo } from '@/lib/constants'
 import { DEFAULT_CONFIGURATION } from '@/lib/constants';
 import { generateAbsoluteUrl } from '@/lib/utils';
+import { getCollection } from 'astro:content';
 
 interface Props {
   seo?: Seo;
@@ -14,6 +15,31 @@ const { seo } = Astro.props;
 const image = await getImage({ src: seo?.image || defaultSeo.image, format: 'jpg'});
 const seoImage = generateAbsoluteUrl(image.src);
 const canonicalUrl = seo?.canonicalUrl || generateAbsoluteUrl(Astro.url.pathname);
+
+// Put the author's name in every page title so searches for it match each page
+const authorName = DEFAULT_CONFIGURATION.author.name;
+const rawTitle = seo?.title || defaultSeo.title;
+const title = rawTitle.includes(authorName) ? rawTitle : `${rawTitle} — ${authorName}`;
+const twitterHandle = seo?.twitter?.creator || defaultSeo.twitter?.creator;
+
+// Structured data identifying the site's owner, with links to their other profiles
+const profileUrls = (await getCollection('links'))
+  .map((link) => link.data.url)
+  .filter((url) => url.startsWith('http'));
+const isHomepage = Astro.url.pathname === '/';
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: authorName,
+  jobTitle: DEFAULT_CONFIGURATION.author.headline,
+  url: DEFAULT_CONFIGURATION.baseUrl,
+  image: generateAbsoluteUrl((await getImage({ src: DEFAULT_CONFIGURATION.author.avatar, format: 'png' })).src),
+  address: DEFAULT_CONFIGURATION.author.location && {
+    '@type': 'PostalAddress',
+    addressLocality: DEFAULT_CONFIGURATION.author.location,
+  },
+  sameAs: profileUrls,
+};
 ---
 <head>
   <meta charset="utf-8" />
@@ -22,7 +48,8 @@ const canonicalUrl = seo?.canonicalUrl || generateAbsoluteUrl(Astro.url.pathname
   <Font cssVariable="--font-inter" preload />
   <Font cssVariable="--font-inter-variable" preload />
   <link rel="canonical" href={canonicalUrl} />
-  <title>{seo?.title || defaultSeo.title}</title>
+  <meta name="google-site-verification" content="OPs7X80QtQ98daVpTP6cUgbz8vJR1xBSwDDL3FkTVK4" />
+  <title>{title}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="generator" content={Astro.generator} />
   <meta name="description" content={seo?.description || defaultSeo.description} />
@@ -33,18 +60,19 @@ const canonicalUrl = seo?.canonicalUrl || generateAbsoluteUrl(Astro.url.pathname
   <!-- OpenGraph Meta -->
   <meta property="og:type" content={seo?.type ?? 'website'} />
   <meta property="og:site_name" content={defaultSeo.title} />
-  <meta property="og:title" content={seo?.title || defaultSeo.title} />
+  <meta property="og:title" content={title} />
   <meta property="og:description" content={seo?.description || defaultSeo.description} />
   <meta property="og:image" content={seoImage} />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="720" />
   <!-- Twitter Meta -->
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:creator" content={seo?.twitter?.creator || defaultSeo.twitter?.creator} />
-  <meta property="twitter:site" content={seo?.twitter?.creator || defaultSeo.twitter?.creator} />
-  <meta property="twitter:title" content={seo?.title || defaultSeo.title} />
+  {twitterHandle && <meta property="twitter:creator" content={twitterHandle} />}
+  {twitterHandle && <meta property="twitter:site" content={twitterHandle} />}
+  <meta property="twitter:title" content={title} />
   <meta property="twitter:description" content={seo?.description || defaultSeo.description} />
   <meta property="twitter:image" content={seoImage} />
+  {isHomepage && <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />}
   <script is:inline>
     // Prevent FOUC by applying theme before page renders
     (function() {
